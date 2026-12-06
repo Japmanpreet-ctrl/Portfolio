@@ -22,7 +22,7 @@ Hero → At a glance → Featured projects → Experience → Skills → Achieve
 
 ## About
 
-I’m pursuing a B.Tech in Computer Science at ABV-IIITM Gwalior. I build full-stack applications and machine learning projects, including an OT and inventory management system currently in use at the National Institute of Ayurveda, an AI interview platform, and a traffic digital twin for Bengaluru. I’ll join Google Bangalore as a Software Engineering Intern in May 2027.
+I’m drawn to the point where software engineering meets AI. I’m especially interested in machine learning, backend systems, and how data and thoughtful software can make complex tasks easier. I like understanding the ideas behind a tool as much as building with it, and I’m always looking for something new to learn.
 
 ## Featured projects
 
@@ -34,7 +34,7 @@ Built and deployed a web application for managing operation theatre resources an
 
 **Stack:** Full-stack web · Firebase Authentication · Database
 
-**Links:** Live site URL [NEED] · Public display approval [NEED]
+**Link:** [Open live site](https://nia-ot-manager.vercel.app/) (institute access may be required)
 
 ### InterVue — AI Interview System
 
@@ -76,11 +76,11 @@ Bangalore, India · On-site · May 2027
 
 ### Azzunique Software Pvt. Ltd. — Backend Developer
 
-Dates, responsibilities, technologies, and outcomes: [NEED]
+May–July 2026 · Responsibilities, technologies, and outcomes: [NEED]
 
 ### Vedas Waters Company — Data Analysis and Preprocessing
 
-Dates, data, tools, and outcomes: [NEED]
+November–December 2025 · Data, tools, and outcomes: [NEED]
 
 ## Skills
 
@@ -113,8 +113,7 @@ Dates, data, tools, and outcomes: [NEED]
 
 ## Open items
 
-1. Add dates and verified details for Azzunique Software and Vedas Waters Company.
-2. Provide the OT system URL and confirm it can be shown publicly.
+1. Add verified role details for Azzunique Software and Vedas Waters Company.
 3. Provide repository URLs for the five projects, if public.
 4. Share any verified project metrics worth featuring.
 5. Clarify Gridlock's context or placement if it was a competition project.
