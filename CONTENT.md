@@ -6,7 +6,7 @@ Hero → At a glance → Featured projects → Experience → Skills → Achieve
 
 ## Hero
 
-**Headline:** I build AI systems and full-stack products.
+**Headline:** Turning ideas into intelligent software.
 
 **Subline:** Computer Science student at ABV-IIITM Gwalior · Incoming Software Engineering Intern at Google · Full-stack and machine learning
 
