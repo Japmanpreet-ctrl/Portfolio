@@ -19,6 +19,9 @@
 :root[data-theme="dark"]{--bg:#0b0b0a;--surface:#161613;--text:#f5f2e4;--muted:#a8a493;--line:#2e2d27;--accent:#ffd60a;--accent-ink:#0b0b0a;--nav:rgba(11,11,10,.84);--dot:rgba(255,214,10,.13);--glow:rgba(255,214,10,.1);--dim:#8a8676;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);backdrop-filter:blur(12px)}
@@ -27,7 +30,7 @@ p{margin:0}ul{list-style:none;margin:0;padding:0}a{color:var(--text)}
 :focus-visible{outline:3px solid var(--text);outline-offset:3px}
 .skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;border-radius:6px;font-weight:600}.skip:focus{left:8px}
 .bar nav{display:contents}
-.bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.22}
+.bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.6}
 main{position:relative;z-index:1}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -64,8 +67,10 @@ html.js .rv.in{opacity:1;transform:none}
 .bt span::after{content:"/";margin:0 .45em;-webkit-text-stroke:0;opacity:.55}
 .s{padding:100px 0}
 h2{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;margin-bottom:36px}
+h2 .ch{display:inline-block;will-change:transform,opacity}
 .sc{max-width:44rem;font:600 clamp(1.4rem,3.2vw,2.2rem)/1.3 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
 .sc span{color:var(--dim);transition:color .3s}.sc span.on{color:var(--text)}
+.sc.gs span{display:inline-block;color:var(--text);transition:none;will-change:opacity,filter}
 .hp{height:300vh;position:relative}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .track{display:flex;gap:28px;align-items:center;width:max-content;padding:0 max(24px,calc((100vw - 1080px)/2));will-change:transform}
@@ -138,7 +143,7 @@ footer{position:relative;z-index:1;padding:28px 0 50px;color:var(--muted);font-s
 <div class="bw" aria-hidden="true"><div class="bd" data-dir="1"><div class="bt"><span>Full-stack</span><span>Machine learning</span><span>Backend</span><span>Deep learning</span><span>Embedded</span></div></div></div>
 
 <section class="s"><div class="wrap">
-<h2 class="rv">About</h2>
+<h2>About</h2>
 <p class="sc" id="sc">I’m drawn to the point where software engineering meets AI. I’m especially interested in machine learning, backend systems, and how data and thoughtful software can make complex tasks easier. I like understanding the ideas behind a tool as much as building with it, and I’m always looking for something new to learn.</p>
 </div></section>
 
@@ -155,14 +160,14 @@ footer{position:relative;z-index:1;padding:28px 0 50px;color:var(--muted);font-s
 </div></section>
 
 <section class="s" id="experience"><div class="wrap">
-<h2 class="rv">Experience</h2>
+<h2>Experience</h2>
 <div class="tl" id="tl"><i class="ln"></i><i class="fl"></i>
 <div class="ti"><span class="when">May 2027</span><h3>Software Engineering Intern (incoming)</h3><p class="meta">Google, Bangalore, India, on-site</p></div>
 <div class="ti"><span class="when">May–July 2026</span><h3>Backend Developer</h3><p class="meta">Azzunique Software Pvt. Ltd.</p><p class="todo">Details coming soon.</p></div>
 <div class="ti"><span class="when">November–December 2025</span><h3>Data Analysis and Preprocessing</h3><p class="meta">Vedas Waters Company</p><p class="todo">Details coming soon.</p></div>
 </div></div></section>
 
-<section class="s" id="skills" style="padding-bottom:60px"><div class="wrap"><h2 class="rv">Skills</h2></div>
+<section class="s" id="skills" style="padding-bottom:60px"><div class="wrap"><h2>Skills</h2></div>
 <div class="bw" style="padding:30px 0 60px" aria-hidden="true">
 <div class="bd" data-dir="-1"><div class="bt"><span>Python</span><span>Java</span><span>C++</span><span>TensorFlow</span><span>Scikit-learn</span><span>CNN</span><span>LSTM</span></div></div>
 <div class="bd o" data-dir="1"><div class="bt"><span>React</span><span>Node.js</span><span>FastAPI</span><span>REST APIs</span><span>Firebase</span><span>Arduino</span><span>Git</span></div></div>
@@ -176,39 +181,42 @@ footer{position:relative;z-index:1;padding:28px 0 50px;color:var(--muted);font-s
 </div></section>
 
 <section class="s"><div class="wrap">
-<h2 class="rv">Achievements</h2>
+<h2>Achievements</h2>
 <ul class="ach rv"><li>Winner, Ideathon at IIT Indore</li><li>Finalist, Hacksagon 2026</li><li>Solved 300+ DSA problems on LeetCode</li><li>Organising team, Hacksagon 2025, and events at Manchtantra Club</li><li>Member, IEEE Student Branch, SGM and Rotaract Club</li></ul>
 </div></section>
 
 <section class="s contact" id="contact"><div class="wrap">
-<h2 class="rv">Let’s talk.</h2>
+<h2>Let’s talk.</h2>
 <p class="rv">Open to opportunities and collaborations. Email is the best way to reach me.</p>
 <a class="mail rv" href="mailto:japmanpreetsingh2007@gmail.com">japmanpreetsingh2007@gmail.com</a>
 <div class="links rv"><a class="btn" href="https://linkedin.com/in/japmanpreet-singh-467173320">LinkedIn</a><a class="btn" href="https://github.com/Japmanpreet-ctrl">GitHub</a><a class="btn" href="https://leetcode.com/u/Oscar2007">LeetCode</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Japmanpreet Singh</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},H=document.documentElement,
 rm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer: fine)").matches,
 cl=function(v){return Math.max(0,Math.min(1,v))},
-hw=$("#hw"),hp=$("#projects"),pin=$(".pin"),tr=$("#track"),pb=$("#pb i"),tl=$("#tl"),ti=$$(".ti"),sc=$("#sc"),q=0,wd=[],bt=$$(".bd");
+hw=$("#hw"),hp=$("#projects"),pin=$(".pin"),tr=$("#track"),pb=$("#pb i"),tl=$("#tl"),ti=$$(".ti"),sc=$("#sc"),q=0,wd=[],bt=$$(".bd"),skv=0,gz=0;
 if(!rm){sc.innerHTML=sc.textContent.split(" ").map(function(w){return "<span>"+w+"</span>"}).join(" ");wd=$$("#sc span")}
 bt.forEach(function(b){var t=b.firstElementChild;t.innerHTML+=t.innerHTML});
 function tick(){
 var sy=scrollY,r,i,k;
 if(!rm){
 hw.style.transform="translateY("+sy*.2+"px)";hw.style.opacity=cl(1-sy/(innerHeight*.9));
-r=sc.getBoundingClientRect();k=cl((innerHeight*.85-r.top)/(innerHeight*.45+r.height));
-for(i=0;i<wd.length;i++)wd[i].classList.toggle("on",i<k*wd.length);
+if(!gz){r=sc.getBoundingClientRect();k=cl((innerHeight*.85-r.top)/(innerHeight*.45+r.height));
+for(i=0;i<wd.length;i++)wd[i].classList.toggle("on",i<k*wd.length)}
 r=hp.getBoundingClientRect();k=cl(-r.top/Math.max(1,hp.offsetHeight-pin.offsetHeight));
 tr.style.transform="translate3d("+(-k*Math.max(0,tr.scrollWidth-innerWidth))+"px,0,0)";pb.style.transform="scaleX("+k+")";
-bt.forEach(function(b){var t=b.firstElementChild,h=t.scrollWidth/2,o=(sy*.6)%h;t.style.transform="translate3d("+(+b.dataset.dir>0?-o:o-h)+"px,0,0)"})}
+bt.forEach(function(b){var t=b.firstElementChild,h=t.scrollWidth/2,o=(sy*.6)%h;t.style.transform="translate3d("+(+b.dataset.dir>0?-o:o-h)+"px,0,0) skewX("+skv.toFixed(2)+"deg)"})}
 r=tl.getBoundingClientRect();tl.style.setProperty("--p",rm?1:cl((innerHeight*.65-r.top)/r.height));
 for(i=0;i<ti.length;i++)ti[i].classList.toggle("on",rm||ti[i].getBoundingClientRect().top<innerHeight*.65)}
 function req(){if(!q){q=1;requestAnimationFrame(function(){q=0;tick()})}}
-function layout(){if(!rm)hp.style.height=Math.max(pin.offsetHeight,tr.scrollWidth-innerWidth+pin.offsetHeight)+"px";tick()}
+function layout(){if(!rm)hp.style.height=Math.max(pin.offsetHeight,tr.scrollWidth-innerWidth+pin.offsetHeight)+"px";tick();if(gz)ScrollTrigger.refresh()}
 function count(el){$$("[data-n]").filter(function(b){return el.contains(b)}).forEach(function(b){var n=+b.dataset.n,d=+b.dataset.d||0,s=b.dataset.s||"",t0=performance.now();
 if(rm)return;(function f(t){var k=Math.min(1,(t-t0)/1300);k=1-Math.pow(1-k,3);b.textContent=(n*k).toFixed(d)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
 var rv=$$(".rv");
@@ -224,29 +232,65 @@ if(!rf){rf=1;requestAnimationFrame(function(){rf=0;H.style.setProperty("--mx",mx
 document.addEventListener("pointerover",function(e){cur.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.card")))});
 $$(".btn,.mail").forEach(function(el){el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();el.style.transform="translate("+(e.clientX-r.left-r.width/2)*.2+"px,"+(e.clientY-r.top-r.height/2)*.3+"px)"});el.addEventListener("pointerleave",function(){el.style.transform=""})});
 $$(".card").forEach(function(el){el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(900px) rotateY("+x*9+"deg) rotateX("+(-y*9)+"deg)"});el.addEventListener("pointerleave",function(){el.style.transform=""})})}
-var bg=$("#bg"),bx=bg.getContext("2d"),bw,bh,px=-999,py=-999,rp=[],G=30,bs=getComputedStyle(H);
-function bsz(){var d=Math.min(devicePixelRatio||1,1.5);bw=innerWidth;bh=innerHeight;bg.width=bw*d;bg.height=bh*d;bx.setTransform(d,0,0,d,0,0)}
-function bdraw(t){
-var c=bs.getPropertyValue("--accent").trim()||"#ffd60a",x,y,dx,dy,s,e,u,r,rr,i,p;
-bx.clearRect(0,0,bw,bh);bx.fillStyle=c;
-for(y=G/2;y<bh;y+=G)for(x=G/2;x<bw;x+=G){
+var bg=$("#bg"),bx=bg.getContext("2d"),bw,bh,px=-999,py=-999,pvx=0,pvy=0,pt=0,rp=[],G=30,bs=getComputedStyle(H),N=0,hx,hy,ox,oy,vx,vy,ls0=scrollY;
+function bsz(){var d=Math.min(devicePixelRatio||1,1.5),x,y,c=0,cn,rn;G=innerWidth<700?26:30;bw=innerWidth;bh=innerHeight;bg.width=bw*d;bg.height=bh*d;bx.setTransform(d,0,0,d,0,0);
+cn=Math.ceil(bw/G)+1;rn=Math.ceil(bh/G)+1;N=cn*rn;hx=new Float32Array(N);hy=new Float32Array(N);ox=new Float32Array(N);oy=new Float32Array(N);vx=new Float32Array(N);vy=new Float32Array(N);
+for(y=0;y<rn;y++)for(x=0;x<cn;x++){hx[c]=x*G+G/2;hy[c]=y*G+G/2;c++}}
+/* Living dot field: springy dots shoved by the pointer (or a roaming ghost orb when idle), elastic tethers, scroll shear, click shockwaves, crossing light waves */
+function bdraw(t,still){
+var c=bs.getPropertyValue("--accent").trim()||"#ffd60a",n=parseInt(c.slice(1),16),rgb=(n>>16)+","+(n>>8&255)+","+(n&255),
+i,j,x,y,dx,dy,d,f,s,e,e2,r,p,rr,w,m,cx,cy,g,sd=Math.max(-80,Math.min(80,scrollY-ls0)),idle=t-pt>2200||px<-900,pw=1;
+ls0=scrollY;
+if(idle){cx=bw*(.5+.38*Math.sin(t*.0003));cy=bh*(.5+.34*Math.sin(t*.00041+1));pw=.6}else{cx=px;cy=py}
+bx.clearRect(0,0,bw,bh);
+if(!still){g=bx.createRadialGradient(cx,cy,0,cx,cy,280);g.addColorStop(0,"rgba("+rgb+",.3)");g.addColorStop(1,"rgba("+rgb+",0)");bx.globalAlpha=1;bx.fillStyle=g;bx.fillRect(0,0,bw,bh)}
+bx.fillStyle=c;bx.strokeStyle=c;bx.lineWidth=1.2;
+for(i=0;i<N;i++){
+x=hx[i];y=hy[i];
+if(!still){
+dx=x+ox[i]-cx;dy=y+oy[i]-cy;d=Math.sqrt(dx*dx+dy*dy)+.01;
+if(d<200){f=1-d/200;f*=f*pw;vx[i]+=dx/d*f*3.4+pvx*f*.1;vy[i]+=dy/d*f*3.4+pvy*f*.1}
+vy[i]+=sd*.03*(.4+.6*Math.sin(x*.012+t*.002));
+for(j=0;j<rp.length;j++){p=rp[j];rr=Math.sqrt((x-p.x)*(x-p.x)+(y-p.y)*(y-p.y))+.01;w=Math.exp(-Math.pow((rr-(t-p.t)*.55)/42,2))*Math.max(0,1-(t-p.t)/1600);vx[i]+=(x-p.x)/rr*w*3;vy[i]+=(y-p.y)/rr*w*3}
+vx[i]=(vx[i]-ox[i]*.06)*.86;vy[i]=(vy[i]-oy[i]*.06)*.86;ox[i]+=vx[i];oy[i]+=vy[i]}
+m=Math.sqrt(ox[i]*ox[i]+oy[i]*oy[i]);
 s=(x*.8+y*.6-t*.14)%1500;if(s<0)s+=1500;s=Math.min(s,1500-s);e=Math.exp(-s*s/9800);
-dx=x-px;dy=y-py;u=Math.exp(-(dx*dx+dy*dy)/16000);
-for(i=0;i<rp.length;i++){p=rp[i];rr=Math.sqrt((x-p.x)*(x-p.x)+(y-p.y)*(y-p.y));u+=Math.exp(-Math.pow((rr-(t-p.t)*.5)/38,2))*Math.max(0,1-(t-p.t)/1500)}
-r=1+e*1.1+u*2.6;bx.globalAlpha=Math.min(.14+e*.3+u*.6,.9);bx.beginPath();bx.arc(x,y,r,0,6.2832);bx.fill()}
-rp=rp.filter(function(p){return t-p.t<1500})}
+s=(x*.5-y*.9+t*.09)%1900;if(s<0)s+=1900;s=Math.min(s,1900-s);e2=Math.exp(-s*s/9000)*.8;if(e2>e)e=e2;
+if(m>3){bx.globalAlpha=Math.min(m*.03,.45);bx.beginPath();bx.moveTo(x,y);bx.lineTo(x+ox[i],y+oy[i]);bx.stroke()}
+r=1+e*1.3+Math.min(m*.07,2.2);bx.globalAlpha=Math.min(.2+e*.4+m*.025,.95);bx.beginPath();bx.arc(x+ox[i],y+oy[i],r,0,6.2832);bx.fill()}
+pvx*=.8;pvy*=.8;rp=rp.filter(function(p){return t-p.t<1600})}
 function bloop(t){bdraw(t);requestAnimationFrame(bloop)}
 bsz();
-addEventListener("resize",function(){bsz();if(rm)bdraw(0)});
-addEventListener("pointermove",function(e){px=e.clientX;py=e.clientY});
-addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;rp.push({x:px,y:py,t:performance.now()})});
+addEventListener("resize",function(){bsz();if(rm)bdraw(0,1)});
+addEventListener("pointermove",function(e){if(px>-900){pvx=e.clientX-px;pvy=e.clientY-py}px=e.clientX;py=e.clientY;pt=performance.now()});
+addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;pt=performance.now();rp.push({x:px,y:py,t:pt})});
 addEventListener("pointerup",function(e){if(e.pointerType==="touch")px=-999});
-if(rm)bdraw(0);else requestAnimationFrame(bloop);
+if(rm)bdraw(0,1);else requestAnimationFrame(bloop);
 pin.addEventListener("scroll",function(){pin.scrollLeft=0});
 tr.addEventListener("focusin",function(e){var c=e.target.closest(".card");if(rm||!c)return;var k=cl((c.offsetLeft-24)/Math.max(1,tr.scrollWidth-innerWidth));scrollTo({top:hp.getBoundingClientRect().top+scrollY+k*(hp.offsetHeight-pin.offsetHeight)})});
 addEventListener("scroll",req,{passive:true});
 addEventListener("resize",layout);addEventListener("load",layout);
 if(document.fonts)document.fonts.ready.then(layout);
+
+/* ---- React Bits-style scroll effects, vanilla (GSAP ScrollTrigger + Lenis) ---- */
+if(!rm&&window.gsap&&window.ScrollTrigger){
+gsap.registerPlugin(ScrollTrigger);gz=1;
+/* Smooth scrolling (Lenis) driven by the GSAP ticker */
+if(window.Lenis){
+var ls=new Lenis({lerp:.1});
+ls.on("scroll",ScrollTrigger.update);
+gsap.ticker.add(function(t){ls.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+/* Scroll Velocity: marquee skews with scroll speed, eases back to rest */
+gsap.ticker.add(function(){var n=Math.max(-10,Math.min(10,(ls.velocity||0)*.35));if(Math.abs(n-skv)>.02){skv+=(n-skv)*.15;req()}else if(skv!==0&&n===0){skv=0;req()}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var el=document.querySelector(a.getAttribute("href"));if(el){e.preventDefault();ls.scrollTo(el,{offset:a.getAttribute("href")==="#top"?0:-72})}})}
+/* Scroll Reveal: About words unblur and fade in, container settles from a slight tilt */
+sc.classList.add("gs");
+gsap.fromTo(wd,{opacity:.12,filter:"blur(4px)"},{opacity:1,filter:"blur(0px)",stagger:.05,ease:"none",scrollTrigger:{trigger:sc,start:"top 85%",end:"bottom 55%",scrub:true}});
+gsap.fromTo(sc,{rotate:2,transformOrigin:"0% 50%"},{rotate:0,ease:"none",scrollTrigger:{trigger:sc,start:"top bottom",end:"bottom 60%",scrub:true}});
+/* Scroll Float: section headings, letter by letter */
+$$(".s h2").forEach(function(h){var s=h.textContent;h.setAttribute("aria-label",s);
+h.innerHTML=s.split("").map(function(c){return '<span class="ch" aria-hidden="true">'+(c===" "?"&nbsp;":c)+"</span>"}).join("");
+gsap.fromTo(h.querySelectorAll(".ch"),{opacity:0,yPercent:120,scaleY:2.3,scaleX:.7,transformOrigin:"50% 0%"},{opacity:1,yPercent:0,scaleY:1,scaleX:1,stagger:.03,ease:"back.inOut(2)",scrollTrigger:{trigger:h,start:"top bottom-=8%",end:"bottom 75%",scrub:true}})})}
 layout()})();
 </script>
 </body>
